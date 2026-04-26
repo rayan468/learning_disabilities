@@ -227,16 +227,17 @@ def get_profile_analysis() -> str:
             for f in flags[-10:]  # last 10 flags
         )
 
-    prompt = f"""Based on this learning profile data, write a short, friendly summary (3–5 sentences).
-Focus on patterns and strengths. Do NOT diagnose. Use plain, encouraging language.
+    prompt = f"""Based on this learning profile, write a short friendly summary (3-5 sentences).
+IMPORTANT: Higher scores mean MORE difficulty signals in that area, NOT strengths.
+So a high reading score means the user is struggling with reading.
+Be honest but encouraging. Do NOT diagnose. Use plain language.
+Talk directly to the user.
 
-Scores (higher = more signals detected):
+Scores (higher = more struggle signals detected):
 {json.dumps(scores, indent=2)}
 
 Specific signals observed:
-{flag_summary if flag_summary else 'None yet'}
-
-Keep it conversational, like you're talking to the user directly."""
+{flag_summary if flag_summary else 'None yet'}"""
 
     try:
         res = client.chat.completions.create(
