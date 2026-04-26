@@ -114,6 +114,11 @@ section[data-testid="stSidebar"] .stButton button:hover {
     border-radius: 10px;
 }
 
+/* Hide Streamlit header */
+header[data-testid="stHeader"] {
+    display: none;
+}
+
 /* Divider */
 hr {
     border-color: #e5e7eb;
